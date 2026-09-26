@@ -4,7 +4,7 @@
 
 ## 下载
 
-从 [Releases](https://github.com/sz/tinyvim/releases) 下载对应平台的可执行文件：
+从 [Releases](https://github.com/czself/TinyVim-IDE/releases) 下载对应平台的可执行文件：
 
 | 平台 | 下载文件 |
 |------|---------|
@@ -14,6 +14,15 @@
 | macOS arm64 | `tinyvim-aarch64-macos` |
 
 ## 使用
+
+Linux 下载后，先赋予可执行权限，再使用实际文件名启动：
+
+```bash
+chmod +x tinyvim-x86_64-linux
+./tinyvim-x86_64-linux hello.c
+```
+
+下方示例中的 `tinyvim` 是本地编译的程序名；直接使用下载产物时，替换为上表中的平台文件名。
 
 ```bash
 # 打开已有文件
@@ -165,6 +174,6 @@ set TINYVIM_AI_MODEL=deepseek-v4-flash
 ## 自行编译
 
 ```bash
-cargo build --release
+cargo build --release --locked
 # 产物在 target/release/tinyvim
 ```
