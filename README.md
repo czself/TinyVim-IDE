@@ -2,6 +2,18 @@
 
 即下即用，打开即写。支持 C/C++ 编译运行，也支持 Python 语法检查和运行。
 
+## 技术栈与源码入口
+
+| 技术 | 对应实现 |
+| --- | --- |
+| Rust 2021、Crossterm | [main.rs](src/main.rs) 处理终端生命周期及输入事件 |
+| Ratatui、Syntect | [ui.rs](src/ui.rs) 渲染编辑区和输出区并接入语法高亮 |
+| Rust 文本缓冲区与编辑状态 | [buffer.rs](src/buffer.rs) · [editor.rs](src/editor.rs) 管理文本、光标与编辑命令 |
+| 系统编译器、Python、工具链缓存 | [builder.rs](src/builder.rs) 选择编译器或解释器，执行构建与运行 |
+| ureq、Serde、JSON | [ai.rs](src/ai.rs) 处理 AI 请求和响应，配合编辑界面预览返回的修改 |
+
+[Cargo.toml](Cargo.toml)记录依赖版本。编辑、构建运行和 AI 请求各有对应入口，便于独立跟踪键盘事件到最终行为。
+
 ## 下载
 
 从 [Releases](https://github.com/czself/TinyVim-IDE/releases) 下载对应平台的可执行文件：
